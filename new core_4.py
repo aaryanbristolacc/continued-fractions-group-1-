@@ -20,3 +20,29 @@ def core4_coefficients(a, q):
     return coefficients
 def core4_length(a, q):
     return len(core4_coefficients(a, q))
+
+# As we have define the fibonacci function:
+def core4_fibonacci(n):
+    a, b = 0, 1
+    for _ in range(n):
+        a, b = b, a + b
+    return a
+# Then we find the minimum denominator for each length.
+def core4_minimum_denominators(Q):
+    minimums = {}
+    for a, q in core4_fractions(Q):
+        k = core4_length(a, q)
+        if k not in minimums:
+            minimums[k] = (a, q)
+    return minimums
+
+print("Length | Minimum denominator | Fibonacci prediction")
+minimums = core4_minimum_denominators(200)
+for k in sorted(minimums):
+    a, q = minimums[k]
+    predicted = core4_fibonacci(k + 2)
+    print(f"{k:6d} | {q:19d} | {predicted:20d}")
+    assert q == predicted
+# That's check that our derivation is correct.
+
+
